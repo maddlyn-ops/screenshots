@@ -1,5 +1,5 @@
 /* Réseau d'abord pour l'app (une mise à jour arrive dès l'ouverture suivante), copie locale sans réseau. Bibliothèques et police : copie locale d'abord. */
-const V = 'captures-7', KEEP = /\/(lib|fonts)\/|icon-/;
+const V = 'captures-8', KEEP = /\/(lib|fonts)\/|icon-/;
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'app.js', 'local.js', 'icons.js', 'manifest.webmanifest', 'fonts/instrument-sans.woff2', 'icon-180.png']))) });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('captures-') && n !== V).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
