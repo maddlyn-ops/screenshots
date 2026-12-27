@@ -1,38 +1,38 @@
 # Screens Manager
 
-App web qui range tes captures d'écran. Elle s'installe sur l'écran d'accueil de l'iPhone, sans App Store et sans compilation.
+A web app that sorts your screenshots. It installs on the iPhone Home Screen, with no App Store and no build step.
 
-- On choisit des captures, l'app les avale, lit leur texte, leur donne un titre et les range par étagère.
-- On les retrouve par jour, par étagère ou en posant une question.
-- Les doublons sont repérés et supprimés de l'app en maintenant un bouton.
+- Choose screenshots: the app swallows them, reads their text, gives them a title and files them on a shelf.
+- Find them again by day, by shelf or by asking a question.
+- Duplicates are spotted and removed from the app by holding a button.
 
-## Données
+## Data
 
-Tout reste sur l'appareil (IndexedDB). La lecture du texte se fait aussi sur l'appareil. Aucune capture n'est envoyée ni stockée dans ce dépôt.
-Supprimer l'app de l'écran d'accueil efface les captures qu'elle contient. Les originales restent dans Photos.
+Everything stays on the device (IndexedDB), and text is read on the device too. No screenshot is sent anywhere or stored in this repo.
+Removing the app from the Home Screen erases the screenshots it holds. The originals stay in Photos.
 
-## Installer sur iPhone
+## Install on iPhone
 
-1. Dans le dépôt : Settings, Pages, « Deploy from a branch », branche `main`, dossier `/ (root)`.
-2. Ouvrir l'adresse obtenue dans Safari, puis Partager, « Sur l'écran d'accueil ».
+Open https://maddlyn-ops.github.io/screenshots/ in Safari, then Share, "Add to Home Screen".
 
-## Fichiers
+## Files
 
-- `index.html` : écrans et styles
-- `app.js` : interface, animations, import, doublons
-- `local.js` : stockage et lecture sur l'appareil, recherche par mots
-- `icons.js` : icônes
-- `sw.js` : fonctionnement sans réseau (réseau d'abord, donc les mises à jour arrivent à l'ouverture)
-- `lib/` : Tesseract.js et le modèle de français, `fonts/` : Instrument Sans
+- `index.html`: screens and styles
+- `app.js`: interface, animations, import, duplicates
+- `local.js`: on-device storage and reading, keyword search (English and French)
+- `icons.js`: icons
+- `sw.js`: offline support (network first, so updates arrive on opening)
+- `lib/`: Tesseract.js and its French model, which also reads English. `fonts/`: Instrument Sans
 
-Les mêmes fichiers servent à la version hébergée dans Claude. Là, `app.js` utilise le stockage de Claude et Claude lit les images.
+The same files run the version hosted in Claude. There, `app.js` uses Claude's storage and Claude reads the images.
+Shelf keys are stored in French (`billets`, `reçus`...) so existing data keeps working. The labels on screen come from `CAT` in `app.js`.
 
-## Taille d'écran sur iPhone
+## iPhone screen size
 
-- La mise en page suit la hauteur réellement visible (`#fit`), jamais `screen.height`.
-- La barre d'état est opaque (`black`). La version translucide raccourcit l'app installée sur iOS 26 et 27 (WebKit 301108, 301994).
-- Les marges suivent les zones sûres (`--st` en haut, `--sb` en bas). Tout élément collé à un bord doit les utiliser.
+- The layout follows the height that is really visible (`#fit`), never `screen.height`.
+- The status bar is opaque (`black`). The translucent one makes the installed app shorter on iOS 26 and 27 (WebKit 301108, 301994).
+- Margins follow the safe areas (`--st` at the top, `--sb` at the bottom). Anything pinned to an edge must use them.
 
 ## Licences
 
-Tesseract.js : Apache 2.0. Icônes Lucide : ISC. Instrument Sans : SIL OFL 1.1.
+Tesseract.js: Apache 2.0. Lucide icons: ISC. Instrument Sans: SIL OFL 1.1.

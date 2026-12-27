@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Screens Manager</title>
-<meta name="claude:search" content="Screens Manager, app mobile qui avale et range les vraies captures d'écran : on choisit des images, une figure géométrique (deux demi-capsules et une bille) les gobe, puis l'app les lit, les titre et les classe. On les retrouve par jour, par étagère, par question en langage naturel, et on supprime les doublons. Fond noir, grandes cartes arrondies floutées, typographie en minuscules.">
+<meta name="claude:search" content="Screens Manager, a mobile app that swallows and sorts your real screenshots. You choose images, a geometric figure (two half capsules and a ball) eats them, then the app reads, titles and files them. Find them by day, by shelf or by asking a question, and clear out duplicates. Black background, large rounded blurred cards, lowercase type.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--tel-->
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
@@ -89,7 +89,7 @@ body.desk{background:#17351F}body.desk #phone{box-shadow:0 0 0 11px #0b0b0a,0 0 
 #ansB{pointer-events:auto;padding:20px 6px;opacity:0;transform:translateY(10px);transition:.45s}#ansB.in{opacity:1;transform:none}#ansB .g3{margin:10px 0 20px}
 .dots::after{content:"";animation:dt 1.2s steps(4) infinite}@keyframes dt{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 </style>
-<section class="scr" id="ask" data-tab="ask"><h1>demande-moi</h1><form id="qf"><input id="q" autocomplete="off" enterkeyhint="search" aria-label="Ta question" placeholder="c’était où, ce resto ?"><button id="go" aria-label="Demander"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg></button></form><div id="sgs"></div></section>
+<section class="scr" id="ask" data-tab="ask"><h1>ask me</h1><form id="qf"><input id="q" autocomplete="off" enterkeyhint="search" aria-label="Your question" placeholder="where was that restaurant?"><button id="go" aria-label="Ask"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg></button></form><div id="sgs"></div></section>
 <section class="scr" id="ans" data-tab="ask"><div id="panel" aria-live="polite"><p id="txt"></p></div><div id="ansB"></div></section>
 
 <style>
@@ -98,14 +98,14 @@ body.desk{background:#17351F}body.desk #phone{box-shadow:0 0 0 11px #0b0b0a,0 0 
 #eC{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 auto;min-height:130px;align-content:flex-start}
 .chip{min-height:40px;padding:0 16px;border-radius:20px;color:#141210;display:inline-flex;align-items:center;gap:8px;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.4);opacity:0}}
 </style>
-<section class="scr" id="eat"><p id="eN">0</p><p class="m" id="eL" role="status" style="font-size:18px;margin-top:10px;text-wrap:balance"></p><div id="eC"></div><div style="display:grid;gap:10px;width:100%"><button class="btn w" id="eB">continuer</button></div></section>
+<section class="scr" id="eat"><p id="eN">0</p><p class="m" id="eL" role="status" style="font-size:18px;margin-top:10px;text-wrap:balance"></p><div id="eC"></div><div style="display:grid;gap:10px;width:100%"><button class="btn w" id="eB">continue</button></div></section>
 
 <style>
 #dup{inset:0;padding:calc(88px + var(--st)) 18px calc(14px + max(12px,var(--sb)));z-index:5;background:#000;display:flex;flex-direction:column;text-align:center}
 #fan{position:relative;flex:1;min-height:280px;max-height:440px}#fan canvas{position:absolute;inset:0;width:100%;height:100%}
 #hold{position:relative;overflow:hidden;background:var(--bone);color:#111;touch-action:none;-webkit-touch-callout:none}#hold i{position:absolute;inset:0;background:var(--tang);transform:scaleX(var(--p,0));transform-origin:0 50%}#hold span{position:relative}
 </style>
-<section class="scr" id="dup"><button class="rd" id="dBk" aria-label="Retour" style="position:absolute;left:18px;top:calc(16px + var(--st))"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg></button><h2 id="dH"></h2><p class="m" id="dS" style="margin-top:8px"></p><div id="fan"><canvas id="pc"></canvas></div><p class="m" style="padding:0 14px 16px">Je les retire d’ici. Pour libérer ton téléphone, supprime-les aussi dans Photos.</p><button class="btn w dk" id="dKeep" style="margin-bottom:10px">ce ne sont pas des doublons</button><button class="btn w" id="hold"><i></i><span>maintenir pour gober les copies</span></button></section>
+<section class="scr" id="dup"><button class="rd" id="dBk" aria-label="Back" style="position:absolute;left:18px;top:calc(16px + var(--st))"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg></button><h2 id="dH"></h2><p class="m" id="dS" style="margin-top:8px"></p><div id="fan"><canvas id="pc"></canvas></div><p class="m" style="padding:0 14px 16px">I remove them from here. To free up your phone, delete them in Photos too.</p><button class="btn w dk" id="dKeep" style="margin-bottom:10px">these aren’t duplicates</button><button class="btn w" id="hold"><i></i><span>hold to eat the copies</span></button></section>
 
 <style>
 #nav{position:absolute;inset:auto 0 0;height:var(--nv);display:flex;padding:4px 8px max(12px,var(--sb));background:#000;z-index:4;transition:transform .35s,opacity .25s}#nav.off{transform:translateY(100%);opacity:0;visibility:hidden}
@@ -115,9 +115,9 @@ body.desk{background:#17351F}body.desk #phone{box-shadow:0 0 0 11px #0b0b0a,0 0 
 #toast{position:absolute;left:50%;bottom:calc(var(--nv) + 20px);max-width:300px;transform:translate(-50%,20px);opacity:0;background:var(--lime);color:#111;border-radius:22px;padding:11px 19px;font-weight:500;font-size:15px;z-index:12;text-align:center;transition:.35s cubic-bezier(.2,1.2,.4,1);pointer-events:none}#toast.in{opacity:1;transform:translate(-50%,0)}
 #ov{position:absolute;inset:0;z-index:20;background:#17351Ff2;display:grid;place-content:center;font-size:30px;opacity:0;visibility:hidden;transition:.2s}#ov.in{opacity:1;visibility:visible}
 </style>
-<button id="add" aria-label="Ajouter des captures"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button>
-<nav id="nav" aria-label="Navigation"><button data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /></svg>aujourd’hui</button><button data-go="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10" /> <path d="M5 6h14" /> <rect width="18" height="12" x="3" y="10" rx="2" /></svg>captures</button><button data-go="shelf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></svg>étagère</button><button data-go="ask"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>demander</button></nav>
-<svg id="fig" aria-hidden="true"></svg><canvas id="fx" aria-hidden="true"></canvas><div id="toast" role="status"></div><div id="ov">dépose-les ici</div>
+<button id="add" aria-label="Add screenshots"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button>
+<nav id="nav" aria-label="Navigation"><button data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /></svg>today</button><button data-go="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10" /> <path d="M5 6h14" /> <rect width="18" height="12" x="3" y="10" rx="2" /></svg>screenshots</button><button data-go="shelf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></svg>shelf</button><button data-go="ask"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>ask</button></nav>
+<svg id="fig" aria-hidden="true"></svg><canvas id="fx" aria-hidden="true"></canvas><div id="toast" role="status"></div><div id="ov">drop them here</div>
 <input type="file" id="file" accept="image/*" multiple hidden>
 </main>
 <script src="icons.js"></script>
