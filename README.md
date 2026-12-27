@@ -2,7 +2,9 @@
 
 A web app that sorts your screenshots. It installs on the iPhone Home Screen, with no App Store and no build step.
 
-- Choose screenshots: the app swallows them, reads their text, gives them a title and files them on a shelf.
+- Keep or toss: choose screenshots, swipe right to keep, left to toss. Nothing is saved until the end.
+- Sort: the keepers are read, titled and filed on a shelf.
+- Tidy up: the app checks each saved copy, then says which screenshots can be deleted from Photos and how much space that frees. A web app can't delete from Photos itself.
 - Find them again by day, by shelf or by asking a question.
 - Duplicates are spotted and removed from the app by holding a button.
 
