@@ -1,4 +1,4 @@
-# Screenshots (Rainette)
+# Screens Manager
 
 App web qui range tes captures d'écran. Elle s'installe sur l'écran d'accueil de l'iPhone, sans App Store et sans compilation.
 
